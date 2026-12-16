@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>⬅️点击1v1提问分析</title>
+  <meta name="description" content="深度分析情况、聊天诊断、关系推进" />
+  <!-- 抖音/微信网页链接卡片抓取元数据（对应服务器目录 https://www.mandiantang.cn/douyin/） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.mandiantang.cn/douyin/" />
+  <meta property="og:title" content="⬅️点击1v1提问分析" />
+  <meta property="og:description" content="深度分析情况、聊天诊断、关系推进" />
+  <meta property="og:image" content="https://www.mandiantang.cn/douyin/card_cover_square_50k.jpg?v=2" />
+  <meta itemprop="name" content="⬅️点击1v1提问分析" />
+  <meta itemprop="description" content="深度分析情况、聊天诊断、关系推进" />
+  <meta itemprop="image" content="https://www.mandiantang.cn/douyin/card_cover_square_50k.jpg?v=2" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.mandiantang.cn/douyin/card_cover_square_50k.jpg?v=2" />
+  <link rel="icon" href="./card_cover_square_50k.jpg?v=2" />
+  <link rel="apple-touch-icon" href="./card_cover_square_50k.jpg?v=2" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0d1017;
+      color: #f5f6f8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #161b26;
+      border: 1.5px solid rgba(232, 193, 112, 0.42);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cover {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 0 auto 16px;
+      display: block;
+      border: 2px solid rgba(232, 193, 112, 0.55);
+    }
+    h1 { font-size: 20px; font-weight: 800; margin-bottom: 10px; color: #ffffff; }
+    p { font-size: 14px; color: #aeb8c7; line-height: 1.6; margin-bottom: 22px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #07c160;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .tip { margin-top: 16px; font-size: 12px; color: #7c8799; line-height: 1.5; }
+    .maker-bar {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(232, 193, 112, 0.14);
+      border: 1px solid rgba(232, 193, 112, 0.45);
+      color: #f3d58d;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .maker-bar button {
+      margin-top: 8px;
+      padding: 5px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: #e8c170;
+      color: #161b26;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="maker-bar" id="makerBar">
+      制卡模式已开启（仅你本机生效）：现在直接点右上角分享/转发到抖音即可生成图文卡片。普通客户打开此同一网址会自动跳转微信。<br />
+      <button type="button" id="exitMaker">退出制卡模式（恢复自动跳转）</button>
+    </div>
+    <img class="cover" src="./card_cover_square_50k.jpg?v=2" alt="1v1提问分析" width="360" height="360" />
+    <h1>正在前往专属 1v1 咨询</h1>
+    <p>如未自动弹出「打开其他应用」提示，请点击下方按钮直接前往添加</p>
+    <a class="btn" id="goBtn" href="https://work.weixin.qq.com/ca/cawcde60bf51654820">前往微信添加好友</a>
+    <div class="tip">若无法自动跳转，请点上方绿色按钮或点击右上角「···」用浏览器打开</div>
+  </div>
+  <script>
+    (function () {
+      var TARGET = "https://work.weixin.qq.com/ca/cawcde60bf51654820";
+      var KEY = "dy_card_maker_mode";
+      var params = new URLSearchParams(window.location.search);
+
+      // 自己手机先访问一次 ?make=1 开启本机制卡模式，再打开干净网址就不会自动跳走，方便分享成卡
+      if (params.get("make") === "1") {
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        window.history.replaceState(null, "", window.location.pathname);
+      } else if (params.get("make") === "0") {
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+
+      var isMaker = false;
+      try { isMaker = localStorage.getItem(KEY) === "1"; } catch (e) {}
+
+      if (isMaker) {
+        var bar = document.getElementById("makerBar");
+        bar.style.display = "block";
+        document.getElementById("exitMaker").addEventListener("click", function () {
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          window.location.reload();
+        });
+        return;
+      }
+
+      // 跳过爬虫/预览抓取器，让抖音分享抓取器能完整读完 og:title / og:image
+      var ua = navigator.userAgent || "";
+      if (/bot|spider|crawl|slurp|facebookexternalhit|bytespider/i.test(ua)) return;
+
+      // 普通用户进入后 250ms 自动拉起企微获客助手（无二维码直跳）
+      setTimeout(function () {
+        window.location.replace(TARGET);
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
